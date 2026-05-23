@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: maylinjauregui-api-service
+  namespace: maylinjauregui-api-ns
+  labels:
+    app: maylinjauregui-api
+spec:
+  selector:
+    app: maylinjauregui-api
+  type: NodePort
+  ports:
+    - port: 8085
+      protocol: TCP
+      targetPort: 8085
+      nodePort: 30080

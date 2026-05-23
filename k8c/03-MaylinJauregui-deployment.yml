@@ -1,0 +1,51 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: maylinjauregui-api-deployment
+  namespace: maylinjauregui-api-ns
+  labels:
+    app: maylinjauregui-api
+
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: maylinjauregui-api
+  template:
+    metadata:
+      labels:
+        app: maylinjauregui-api
+    spec:
+      containers:
+        - name: maylinjauregui-api
+          image: maylinjaureguidev/maylinjauregui-api:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8085
+          env:
+            - name: APP_ENV
+              valueFrom:
+                configMapKeyRef:
+                  key: APP_ENV
+                  name: maylinjauregui-api-config
+            - name: APP_VERSION
+              valueFrom:
+                configMapKeyRef:
+                  key: APP_VERSION
+                  name: maylinjauregui-api-config
+            - name: APP_PORT
+              valueFrom:
+                configMapKeyRef:
+                  key: APP_PORT
+                  name: maylinjauregui-api-config
+
+            - name: SECRET_USERNAME
+              valueFrom:
+                secretKeyRef:
+                  key: username
+                  name: maylinjauregui-api-secret
+            - name: SECRET_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  key: password
+                  name: maylinjauregui-api-secret
